@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react'
 export default function Home() {
   const [videoLoaded, setVideoLoaded] = useState(false)
   const [isPlaying, setIsPlaying] = useState(false)
+  const [isVisiting, setIsVisiting] = useState(false)
 
   useEffect(() => {
     // Smooth scroll lock for the immersive landing
@@ -16,8 +17,12 @@ export default function Home() {
 
   const handlePlayClick = () => {
     setIsPlaying(true)
-    // Reset after the pulse animation
-    setTimeout(() => setIsPlaying(false), 600)
+    setTimeout(() => setIsPlaying(false), 400)
+  }
+
+  const handleVisitClick = () => {
+    setIsVisiting(true)
+    setTimeout(() => setIsVisiting(false), 400)
   }
 
   return (
@@ -98,25 +103,27 @@ export default function Home() {
         </button>
       </div>
 
-      {/* ============ CENTERED HERO BUTTON ============ */}
-      <div className="relative z-20 flex h-full w-full items-center justify-center px-6">
+      {/* ============ CENTERED HERO BUTTONS (appear fast) ============ */}
+      <div className="relative z-20 flex h-full w-full flex-col items-center justify-center gap-6 px-6 sm:gap-8">
+        {/* Primary: Watch Full Video — keeps the play disc, appears instantly */}
         <button
           type="button"
           onClick={handlePlayClick}
           aria-label="Watch Full Video"
-          className={`group relative flex flex-col items-center gap-4 transition-transform duration-300 ${
+          style={{ animation: 'popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both' }}
+          className={`group relative flex flex-col items-center gap-3 transition-transform duration-200 sm:gap-4 ${
             isPlaying ? 'scale-95' : 'hover:scale-105'
           }`}
         >
           {/* Pulsing outer ring */}
           <span
             aria-hidden
-            className="absolute -inset-6 rounded-full bg-white/10 opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100"
+            className="absolute -inset-6 rounded-full bg-white/10 opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-100"
           />
           {/* Spinning conic glow */}
           <span
             aria-hidden
-            className="absolute -inset-3 rounded-full opacity-0 blur-md transition-opacity duration-500 group-hover:opacity-100"
+            className="absolute -inset-3 rounded-full opacity-0 blur-md transition-opacity duration-300 group-hover:opacity-100"
             style={{
               background:
                 'conic-gradient(from 0deg, rgba(56,189,248,0.7), rgba(236,72,153,0.7), rgba(139,92,246,0.7), rgba(56,189,248,0.7))',
@@ -125,14 +132,14 @@ export default function Home() {
           />
 
           {/* Play icon circle */}
-          <span className="relative flex h-20 w-20 items-center justify-center rounded-full border border-white/30 bg-white/10 backdrop-blur-md transition-all duration-300 group-hover:border-white/60 group-hover:bg-white/20 sm:h-24 sm:w-24 md:h-28 md:w-28">
+          <span className="relative flex h-16 w-16 items-center justify-center rounded-full border border-white/30 bg-white/10 backdrop-blur-md transition-all duration-200 group-hover:border-white/60 group-hover:bg-white/20 sm:h-20 sm:w-20 md:h-24 md:w-28">
             {/* Inner ring */}
-            <span className="absolute inset-2 rounded-full border border-white/20 transition-all duration-300 group-hover:scale-90 group-hover:border-white/40" />
+            <span className="absolute inset-2 rounded-full border border-white/20 transition-all duration-200 group-hover:scale-90 group-hover:border-white/40" />
             {/* Play triangle */}
             <svg
               viewBox="0 0 24 24"
               fill="currentColor"
-              className="ml-1 h-8 w-8 text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)] transition-transform duration-300 group-hover:scale-110 sm:h-9 sm:w-9 md:h-10 md:w-10"
+              className="ml-1 h-6 w-6 text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)] transition-transform duration-200 group-hover:scale-110 sm:h-8 sm:w-8 md:h-10 md:w-10"
               aria-hidden
             >
               <path d="M8 5v14l11-7z" />
@@ -140,15 +147,49 @@ export default function Home() {
           </span>
 
           {/* Button label */}
-          <span className="relative overflow-hidden rounded-full border border-white/20 bg-black/40 px-7 py-3 backdrop-blur-md transition-all duration-300 group-hover:border-white/40 group-hover:bg-black/60 sm:px-9 sm:py-3.5 md:px-10 md:py-4">
+          <span className="relative overflow-hidden rounded-full border border-white/20 bg-black/50 px-6 py-2.5 backdrop-blur-md transition-all duration-200 group-hover:border-white/40 group-hover:bg-black/70 sm:px-8 sm:py-3 md:px-10 md:py-3.5">
             {/* Shimmer sweep on hover */}
             <span
               aria-hidden
-              className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 group-hover:translate-x-full"
+              className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-500 group-hover:translate-x-full"
             />
-            <span className="relative text-sm font-semibold uppercase tracking-[0.2em] text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] sm:text-base md:text-lg">
+            <span className="relative text-xs font-semibold uppercase tracking-[0.2em] text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] sm:text-sm md:text-base">
               Watch Full Video
             </span>
+          </span>
+        </button>
+
+        {/* Secondary: Visit Our Website — ghost pill, appears right after */}
+        <button
+          type="button"
+          onClick={handleVisitClick}
+          aria-label="Visit Our Website"
+          style={{ animation: 'popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) 0.08s both' }}
+          className={`group relative inline-flex items-center gap-2 overflow-hidden rounded-full border border-white/25 bg-white/5 px-6 py-2.5 backdrop-blur-md transition-all duration-200 hover:border-white/50 hover:bg-white/15 sm:px-8 sm:py-3 md:px-9 md:py-3.5 ${
+            isVisiting ? 'scale-95' : 'hover:scale-105'
+          }`}
+        >
+          {/* Shimmer sweep on hover */}
+          <span
+            aria-hidden
+            className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-500 group-hover:translate-x-full"
+          />
+          {/* Arrow icon */}
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={2}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="relative h-4 w-4 text-white transition-transform duration-200 group-hover:translate-x-0.5 sm:h-5 sm:w-5"
+            aria-hidden
+          >
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
+          <span className="relative text-xs font-semibold uppercase tracking-[0.2em] text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] sm:text-sm md:text-base">
+            Visit Our Website
           </span>
         </button>
       </div>
@@ -172,6 +213,22 @@ export default function Home() {
         @keyframes spin {
           to {
             transform: rotate(360deg);
+          }
+        }
+        @keyframes popIn {
+          0% {
+            opacity: 0;
+            transform: translateY(12px) scale(0.92);
+          }
+          100% {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+          }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          * {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
           }
         }
         html,
