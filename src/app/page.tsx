@@ -1,17 +1,15 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import Link from 'next/link'
 
 export default function Home() {
   const [isPlaying, setIsPlaying] = useState(false)
   const [isVisiting, setIsVisiting] = useState(false)
 
   useEffect(() => {
-    // Smooth scroll lock for the immersive landing
-    document.body.style.overflow = 'hidden'
-    return () => {
-      document.body.style.overflow = ''
-    }
+    // Reset any leftover scroll lock from previous sessions.
+    document.body.style.overflow = ''
   }, [])
 
   // Both CTAs open the official HubVideo site in a new tab.
@@ -28,7 +26,7 @@ export default function Home() {
   }
 
   return (
-    <main className="relative h-screen w-full overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-purple-950">
+    <main className="relative flex min-h-screen w-full flex-col overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-purple-950">
       {/* ============ BACKGROUND LAYER ============ */}
       {/* Animated aurora mesh (sits on top of the gradient base) */}
       <div
@@ -84,7 +82,7 @@ export default function Home() {
       </div>
 
       {/* ============ CENTERED HERO BUTTONS (appear fast) ============ */}
-      <div className="relative z-20 flex h-full w-full flex-col items-center justify-center gap-6 px-6 sm:gap-8">
+      <div className="relative z-20 flex h-screen w-full flex-col items-center justify-center gap-6 px-6 sm:gap-8">
         {/* Primary: Watch Full Video — keeps the play disc, appears instantly */}
         <a
           href={TARGET_URL}
@@ -177,6 +175,44 @@ export default function Home() {
           </span>
         </a>
       </div>
+
+      {/* ============ FOOTER (legal links) ============ */}
+      <footer className="relative z-30 border-t border-white/10 bg-black/40 backdrop-blur-md">
+        <nav
+          aria-label="Legal"
+          className="mx-auto flex max-w-6xl flex-col items-center gap-3 px-6 py-5 sm:flex-row sm:justify-between sm:px-8"
+        >
+          <p className="text-[10px] uppercase tracking-[0.18em] text-white/50 sm:text-xs">
+            © {new Date().getFullYear()} HubVideo
+          </p>
+          <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs">
+            <li>
+              <Link
+                href="/privacy"
+                className="text-white/70 transition-colors hover:text-white"
+              >
+                Privacy
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/terms"
+                className="text-white/70 transition-colors hover:text-white"
+              >
+                Terms
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/contact"
+                className="text-white/70 transition-colors hover:text-white"
+              >
+                Contact
+              </Link>
+            </li>
+          </ul>
+        </nav>
+      </footer>
 
       {/* ============ KEYFRAME STYLES ============ */}
       <style jsx global>{`
