@@ -12,8 +12,8 @@ export default function Home() {
     document.body.style.overflow = ''
   }, [])
 
-  // Both CTAs open the official HubVideo site in a new tab.
-  const TARGET_URL = 'https://hubvideo.online/'
+  // Both CTAs open the official site in a new tab.
+  const TARGET_URL = 'https://trendingvideos.online/'
 
   const handlePlayClick = () => {
     setIsPlaying(true)
