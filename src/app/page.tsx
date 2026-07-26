@@ -15,8 +15,8 @@ export default function Home() {
     }
   }, [])
 
-  // Both CTAs open the same destination in a new tab.
-  const TARGET_URL = 'https://www.trendingvideos.online/'
+  // Both CTAs open the official HubVideo site in a new tab.
+  const TARGET_URL = 'https://hubvideo.online/'
 
   const handlePlayClick = () => {
     setIsPlaying(true)
@@ -42,7 +42,7 @@ export default function Home() {
         }}
       />
 
-      {/* Video background layer with poster fallback for fast loading */}
+      {/* Video background layer — fully local asset (no external dependency) */}
       <video
         aria-hidden
         autoPlay
@@ -50,16 +50,13 @@ export default function Home() {
         loop
         playsInline
         preload="metadata"
-        poster="https://images.unsplash.com/photo-1534796636912-3b95b3ab5980?auto=format&fit=crop&w=1920&q=70"
+        poster="/og-image.jpg"
         onLoadedData={() => setVideoLoaded(true)}
-        className={`absolute inset-0 z-0 h-full w-full object-cover transition-opacity duration-1000 ${
+        className={`absolute inset-0 z-0 h-full w-full object-cover transition-opacity duration-700 ${
           videoLoaded ? 'opacity-90' : 'opacity-0'
         }`}
       >
-        <source
-          src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4"
-          type="video/mp4"
-        />
+        <source src="/assets/background.mp4" type="video/mp4" />
       </video>
 
       {/* ============ DARK OVERLAY (subtle, ensures button legibility) ============ */}
@@ -88,22 +85,20 @@ export default function Home() {
 
       {/* ============ LIVE BADGE (top-right, fixed) ============ */}
       <div className="fixed right-4 top-4 z-50 sm:right-6 sm:top-6">
-        <button
-          type="button"
-          aria-label="Live now"
-          className="group relative flex items-center gap-2 rounded-full border border-red-500/40 bg-black/60 px-3 py-1.5 backdrop-blur-md transition-all duration-300 hover:border-red-400/80 hover:bg-black/80 sm:px-4 sm:py-2"
+        <span
+          role="status"
+          aria-label="Live now indicator"
+          className="group relative flex items-center gap-2 rounded-full border border-red-500/40 bg-black/60 px-3 py-1.5 backdrop-blur-md sm:px-4 sm:py-2"
         >
           {/* Glowing red indicator */}
-          <span className="relative flex h-2.5 w-2.5 items-center justify-center sm:h-3 sm:w-3">
+          <span className="relative flex h-2.5 w-2.5 items-center justify-center sm:h-3 sm:w-3" aria-hidden>
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-500 opacity-75" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-red-500 shadow-[0_0_8px_2px_rgba(239,68,68,0.8)] sm:h-2.5 sm:w-2.5" />
           </span>
           <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-white sm:text-xs">
             Live
           </span>
-          {/* Outer glow ring on hover */}
-          <span className="pointer-events-none absolute inset-0 rounded-full bg-red-500/0 transition-all duration-300 group-hover:bg-red-500/10 group-hover:shadow-[0_0_20px_4px_rgba(239,68,68,0.4)]" />
-        </button>
+        </span>
       </div>
 
       {/* ============ CENTERED HERO BUTTONS (appear fast) ============ */}
@@ -241,6 +236,13 @@ export default function Home() {
         html,
         body {
           background: #000;
+        }
+        /* Visible keyboard focus states for accessibility */
+        a:focus-visible,
+        button:focus-visible {
+          outline: 2px solid #fff;
+          outline-offset: 4px;
+          border-radius: 9999px;
         }
       `}</style>
     </main>
