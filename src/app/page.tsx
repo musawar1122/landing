@@ -15,6 +15,9 @@ export default function Home() {
     }
   }, [])
 
+  // Both CTAs open the same destination in a new tab.
+  const TARGET_URL = 'https://www.trendingvideos.online/'
+
   const handlePlayClick = () => {
     setIsPlaying(true)
     setTimeout(() => setIsPlaying(false), 400)
@@ -106,10 +109,12 @@ export default function Home() {
       {/* ============ CENTERED HERO BUTTONS (appear fast) ============ */}
       <div className="relative z-20 flex h-full w-full flex-col items-center justify-center gap-6 px-6 sm:gap-8">
         {/* Primary: Watch Full Video — keeps the play disc, appears instantly */}
-        <button
-          type="button"
+        <a
+          href={TARGET_URL}
+          target="_blank"
+          rel="noopener noreferrer"
           onClick={handlePlayClick}
-          aria-label="Watch Full Video"
+          aria-label="Watch Full Video (opens in a new tab)"
           style={{ animation: 'popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both' }}
           className={`group relative flex flex-col items-center gap-3 transition-transform duration-200 sm:gap-4 ${
             isPlaying ? 'scale-95' : 'hover:scale-105'
@@ -157,13 +162,15 @@ export default function Home() {
               Watch Full Video
             </span>
           </span>
-        </button>
+        </a>
 
         {/* Secondary: Visit Our Website — ghost pill, appears right after */}
-        <button
-          type="button"
+        <a
+          href={TARGET_URL}
+          target="_blank"
+          rel="noopener noreferrer"
           onClick={handleVisitClick}
-          aria-label="Visit Our Website"
+          aria-label="Visit Our Website (opens in a new tab)"
           style={{ animation: 'popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) 0.08s both' }}
           className={`group relative inline-flex items-center gap-2 overflow-hidden rounded-full border border-white/25 bg-white/5 px-6 py-2.5 backdrop-blur-md transition-all duration-200 hover:border-white/50 hover:bg-white/15 sm:px-8 sm:py-3 md:px-9 md:py-3.5 ${
             isVisiting ? 'scale-95' : 'hover:scale-105'
@@ -191,7 +198,7 @@ export default function Home() {
           <span className="relative text-xs font-semibold uppercase tracking-[0.2em] text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] sm:text-sm md:text-base">
             Visit Our Website
           </span>
-        </button>
+        </a>
       </div>
 
       {/* ============ KEYFRAME STYLES ============ */}
