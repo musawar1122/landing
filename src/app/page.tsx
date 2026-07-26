@@ -3,7 +3,6 @@
 import { useEffect, useState } from 'react'
 
 export default function Home() {
-  const [videoLoaded, setVideoLoaded] = useState(false)
   const [isPlaying, setIsPlaying] = useState(false)
   const [isVisiting, setIsVisiting] = useState(false)
 
@@ -41,23 +40,6 @@ export default function Home() {
           animation: 'aurora 18s ease-in-out infinite alternate',
         }}
       />
-
-      {/* Video background layer — fully local asset (no external dependency) */}
-      <video
-        aria-hidden
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        poster="/og-image.jpg"
-        onLoadedData={() => setVideoLoaded(true)}
-        className={`absolute inset-0 z-0 h-full w-full object-cover transition-opacity duration-700 ${
-          videoLoaded ? 'opacity-90' : 'opacity-0'
-        }`}
-      >
-        <source src="/assets/background.mp4" type="video/mp4" />
-      </video>
 
       {/* ============ DARK OVERLAY (subtle, ensures button legibility) ============ */}
       <div
